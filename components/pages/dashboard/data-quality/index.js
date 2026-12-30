@@ -84,7 +84,10 @@ const DataQuality = ({
         }}
       />
       <div className="relative flex h-full">
-        <div className="w-[355px] border-r border-gray-300 bg-[#F5F6FA] p-6">
+        <div
+          data-tour="data-quality-rules"
+          className="w-[355px] border-r border-gray-300 bg-[#F5F6FA] p-6"
+        >
           <div className="mb-4 flex items-center justify-between">
             <p className="font-semibold text-gray-600">Data Quality Rule</p>
             <DropdownMenu

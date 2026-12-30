@@ -84,7 +84,7 @@ const TablePage = props => {
 
   return (
     <div className="relative flex h-full flex-col items-start bg-gray-100">
-      <div className="absolute inset-0 bottom-14 overflow-hidden">
+      <div data-tour="table-preview" className="absolute inset-0 bottom-14 overflow-hidden">
         <Table columns={columnsTable} data={table?.rows} />
       </div>
       <div className="absolute bottom-0 z-50 flex w-full justify-between border-t border-t-gray-300 bg-white">
