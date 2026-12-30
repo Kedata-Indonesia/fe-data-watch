@@ -18,7 +18,7 @@ const FormCheckQueue = ({ setEmail = () => {}, setQueue = () => {} }) => {
   }, [checkQuery?.data]);
 
   return (
-    <div className="flex w-full flex-col rounded-lg shadow-xl">
+    <div data-tour="check-queue-form" className="flex w-full flex-col rounded-lg shadow-xl">
       <div className="flex p-8">
         <form className="w-full">
           <TextField

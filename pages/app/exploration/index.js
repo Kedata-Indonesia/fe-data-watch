@@ -54,7 +54,7 @@ const ExplorationPage = props => {
   );
 
   return (
-    <div className="relative flex h-full">
+    <div data-tour="exploration-panel" className="relative flex h-full">
       <ExplorationSidebar items={existsMenuItems} isLoading={isLoading} container={containerRef} />
       <div
         ref={containerRef}

@@ -15,6 +15,8 @@ import 'react-datepicker/dist/react-datepicker.css';
 import 'react-loading-skeleton/dist/skeleton.css';
 import 'swiper/css';
 import 'swiper/css/pagination';
+import 'driver.js/dist/driver.css';
+import ProductTourProvider from '@/services/features/tour/product-tour-provider';
 
 export default function App({ Component, pageProps }) {
   const getLayout = Component.getLayout || (page => page);
@@ -42,7 +44,7 @@ export default function App({ Component, pageProps }) {
         <title>Empowering Data Analysis with Free - Data Watch</title>
       </Head> */}
         <GoogleAnalytics trackPageViews={{ ignoreHashChange: true }} />
-        {getLayout(<Component {...pageProps} />)}
+        <ProductTourProvider>{getLayout(<Component {...pageProps} />)}</ProductTourProvider>
         <ToastContainer
           position="top-right"
           autoClose={3000}

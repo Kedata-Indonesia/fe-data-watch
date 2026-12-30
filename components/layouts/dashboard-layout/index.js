@@ -9,6 +9,7 @@ import Tabs from '@/components/shared/tabs';
 import cookieServices from '@/services/browser/cookie';
 import useExportData from '@/services/features/data-watch/hooks/use-export-data';
 import useProfile from '@/services/features/auth/hooks/use-profile';
+import { useProductTour } from '@/services/features/tour/tour-context';
 import { useQueryClient } from '@tanstack/react-query';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -48,6 +49,7 @@ const DashboardLayout = ({ children }) => {
   }, []);
 
   const exportMutation = useExportData();
+  const tour = useProductTour();
 
   const changePasswordModal = useModal();
   const submitFeedbackModal = useModal();
@@ -71,9 +73,25 @@ const DashboardLayout = ({ children }) => {
           className="hidden lg:block"
         />
         {profile && (
-          <div>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              data-tour="tour-replay"
+              title="Tur aplikasi"
+              aria-label="Tur aplikasi"
+              className="rounded border border-white/30 px-3 py-1.5 text-sm text-white transition-colors hover:bg-white/10"
+              onClick={() => {
+                void tour.start({ force: true });
+              }}
+            >
+              Tur Aplikasi
+            </button>
             <DropdownMenu
               options={[
+                {
+                  label: 'Tur Aplikasi',
+                  value: 'tour',
+                },
                 {
                   label: 'Change Password',
                   value: 'change-password',
@@ -102,6 +120,9 @@ const DashboardLayout = ({ children }) => {
                     break;
                   case 'feedback':
                     submitFeedbackModal.open();
+                    break;
+                  case 'tour':
+                    void tour.start({ force: true });
                     break;
                 }
               }}
@@ -140,9 +161,17 @@ const DashboardLayout = ({ children }) => {
             <div className="flex items-center justify-center">
               <Tabs
                 items={[
-                  { key: TAB_MENU.TABLE, label: 'Table' },
-                  { key: TAB_MENU.EXPLORATION, label: 'Exploration' },
-                  { key: TAB_MENU.DATA_QUALITY, label: 'Data Quality' },
+                  { key: TAB_MENU.TABLE, label: 'Table', tourId: 'nav-table' },
+                  {
+                    key: TAB_MENU.EXPLORATION,
+                    label: 'Exploration',
+                    tourId: 'nav-exploration',
+                  },
+                  {
+                    key: TAB_MENU.DATA_QUALITY,
+                    label: 'Data Quality',
+                    tourId: 'nav-data-quality',
+                  },
                 ]}
                 activeItem={router.pathname}
                 onChange={({ key }) => {
@@ -151,43 +180,45 @@ const DashboardLayout = ({ children }) => {
               />
               <div className="mx-4 h-[42px] w-[1px] bg-gray-300" />
               <div className="relative border-l-gray-300 flex gap-2">
-                <Button
-                  IconStart={<ExportIcon className="h-5 w-5" />}
-                  className="bg-gray-600 hover:bg-gray-500 !px-4"
-                  size="md"
-                  isLoading={exportMutation.isLoading}
-                  onClick={() => {
-                    exportMutation.mutate(
-                      {},
-                      {
-                        onSuccess: data => {
-                          // download file from data
-                          const href = URL.createObjectURL(data);
+                <div data-tour="tour-export" className="flex">
+                  <Button
+                    IconStart={<ExportIcon className="h-5 w-5" />}
+                    className="bg-gray-600 hover:bg-gray-500 !px-4"
+                    size="md"
+                    isLoading={exportMutation.isLoading}
+                    onClick={() => {
+                      exportMutation.mutate(
+                        {},
+                        {
+                          onSuccess: data => {
+                            // download file from data
+                            const href = URL.createObjectURL(data);
 
-                          const fileName = fileInfo?.name?.slice(
-                            0,
-                            fileInfo?.name?.lastIndexOf('.')
-                          );
+                            const fileName = fileInfo?.name?.slice(
+                              0,
+                              fileInfo?.name?.lastIndexOf('.')
+                            );
 
-                          const link = document.createElement('a');
-                          link.href = href;
-                          link.download = `${fileName}.dat`;
-                          document.body.appendChild(link);
-                          link.click();
-                          document.body.removeChild(link);
-                          URL.revokeObjectURL(href);
+                            const link = document.createElement('a');
+                            link.href = href;
+                            link.download = `${fileName}.dat`;
+                            document.body.appendChild(link);
+                            link.click();
+                            document.body.removeChild(link);
+                            URL.revokeObjectURL(href);
 
-                          toast.success('File exported successfully');
-                        },
-                        onError: err => {
-                          toast.error(err?.response?.data?.message ?? 'Failed to export file');
-                        },
-                      }
-                    );
-                  }}
-                >
-                  Export
-                </Button>
+                            toast.success('File exported successfully');
+                          },
+                          onError: err => {
+                            toast.error(err?.response?.data?.message ?? 'Failed to export file');
+                          },
+                        }
+                      );
+                    }}
+                  >
+                    Export
+                  </Button>
+                </div>
                 <Link href="?upload_mode=true" as="/app/upload">
                   <Button
                     IconStart={<UploadIcon className="h-5 w-5" />}

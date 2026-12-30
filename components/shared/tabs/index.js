@@ -15,6 +15,7 @@ const Tabs = ({ activeItem, items, className, itemClassName, onChange }) => {
       {items.map(item => (
         <button
           key={item.key}
+          data-tour={item.tourId}
           className={clsx(
             'w-[139px] p-2.5 text-gray-400',
             activeItem === item.key && 'text-red-600',
@@ -44,4 +45,5 @@ export default Tabs;
  * @typedef {Object} Item
  * @property {string} key
  * @property {string} label
+ * @property {string} [tourId]
  */
